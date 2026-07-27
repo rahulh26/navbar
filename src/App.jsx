@@ -1,49 +1,57 @@
-import React from 'react'
-import './App.css'
-import { useState} from 'react'
-import {X,Menu} from "lucide-react"
-
+import React, { useState } from "react";
+import "./App.css";
 
 const App = () => {
-  const[menuOpen,setMenuOpen]=useState(false)
+  const[student,setStudent]=useState({
+    name:"",
+    age:"",
+    course:""
+  })
   return (
-    <div className=''>
-      <nav className='h-20 flex justify-around items-center text-white bg-red-500 '>
-        <h1 className='flex font-bold text-3xl px-5'>LOGO</h1>
-        {
-        menuOpen && (
-          <ul className=' md:flex gap-20 text-xl px-10 hidden '>
-          <li>home</li>
-          <li>about</li>
-          <li>services</li>
-          <li>contact</li>
-        </ul>
-        )
-      }
+    <div className="min-h-screen flex justify-center items-centre bg-gray-100">
+      <div className="w-90 h-120 bg-white shadow-2xl rounded-xl p-6 flex flex-col gap-6">
         
-        <div className=' flex ' onClick={() => setMenuOpen(!menuOpen)}>
-          {
-            menuOpen ? <X/>: <Menu/>
-        }
+        <h1 className="text-2xl font-bold text-center" >
+          Student Profile
+        </h1>
+
+        {/* Input Section */}
+        <div className="flex flex-col gap-4">
+          <input
+            type="text"
+            placeholder="Enter your Name"
+            className="border-2 border-blue-300 rounded-lg p-2 w-full" value={student.name} onChange={(e)=>{setStudent({...student ,name  : e.target.value})}}
+          />
+          <input
+            type="text"
+            placeholder="Enter your Age"
+            className="border-2 border-blue-300 rounded-lg p-2 w-full" value={student.age} onChange={(e)=>{setStudent({...student ,age : e.target.value})}}
+          />
+          <input
+            type="text"
+            placeholder="Enter your Course"
+            className="border-2 border-blue-300 rounded-lg p-2 w-full" value={student.course} onChange={(e)=>{setStudent({...student ,course : e.target.value})}}
+          />
         </div>
-      </nav>
-      {/* <nav className='h-10'>
-        {
-          menuOpen && (
-          
-          <ul className=' flex flex-col  gap-20 text-xl px-10 '>
-            <li>home</li>
-            <li>about</li>
-            <li>services</li>
-            <li>contact</li>
-          </ul>
 
-          )
-        }
-      </nav> */}
+        <hr className="border-blue-300" />
 
+        
+        <div className="flex flex-col gap-3">
+          <h2>
+            <span className="font-semibold">Name :-{student.name}</span>
+          </h2>
+          <h2>
+            <span className="font-semibold">Age :-{student.age}</span>
+          </h2>
+          <h2>
+            <span className="font-semibold">Course :-{student.course}</span>
+          </h2>
+        </div>
+
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default App
+export default App;
